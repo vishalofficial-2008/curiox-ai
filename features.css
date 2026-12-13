@@ -1,0 +1,46 @@
+/* Curiox AI — extra feature styles */
+#composer{position:relative}
+#slash-menu{position:absolute;left:20px;right:20px;bottom:calc(100% - 4px);max-width:760px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:5px;box-shadow:0 8px 28px rgba(0,0,0,.35);z-index:20;max-height:260px;overflow-y:auto}
+#slash-menu[hidden]{display:none}
+#slash-menu .sl{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:none;border-radius:8px;padding:8px 10px;cursor:pointer;color:var(--text-dim);font-size:13px}
+#slash-menu .sl b{color:var(--text);font-weight:500;min-width:96px}
+#slash-menu .sl.on,#slash-menu .sl:hover{background:var(--surface-2);color:var(--text)}
+
+.thread .acts .pin{filter:grayscale(1);opacity:.7}
+.thread .acts .pin:hover{filter:none;opacity:1}
+@media (hover:none){.thread .acts{display:flex!important}}
+
+/* run code output */
+.run-out{margin-top:-1px;border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px;background:var(--surface);overflow:hidden}
+.code-wrap:has(.run-out) pre{border-radius:10px 10px 0 0}
+.run-head{display:flex;justify-content:space-between;padding:5px 12px;font-size:11.5px;color:var(--text-dim);border-bottom:1px solid var(--border)}
+.run-head em{font-style:normal}
+.run-body{margin:0;padding:8px 12px;max-height:240px;overflow:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;background:none!important;border:none!important}
+.run-body:empty::before{content:"(no output)";color:var(--text-dim)}
+.ln.error{color:#ff8b7e}.ln.warn{color:#e3b341}.ln.ret{color:var(--sage)}
+.run-out iframe{display:none}
+
+/* assistants dialog */
+#assistants .as-help{color:var(--text-dim);font-size:13px;margin:-6px 0 12px}
+.as-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.as-item{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+.as-item.on,.as-item:hover{border-color:var(--accent)}
+.as-empty{font-size:13px;color:var(--text-dim)}
+
+/* export menu */
+#export-menu{position:fixed;z-index:60;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:4px;min-width:200px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+#export-menu[hidden]{display:none}
+#export-menu button{display:block;width:100%;text-align:left;background:none;border:none;color:var(--text);padding:9px 12px;border-radius:7px;font-size:13.5px;cursor:pointer}
+#export-menu button:hover{background:var(--surface-2)}
+
+.ai img{max-width:100%;border-radius:10px;margin:4px 0}
+
+@media print{
+  html,body,#app,#main,#messages{height:auto!important;overflow:visible!important;display:block!important;background:#fff!important;color:#000!important}
+  #sidebar,#topbar,#composer,#bpanel,#toast,#export-menu,.acts-row,.copy-code,.run-out,#bp-switch{display:none!important}
+  .row{max-width:none;margin:0 0 14px;padding:0;display:block!important}
+  .bubble{background:#eee!important;color:#000!important;display:inline-block}
+  .ai{color:#000!important}
+  .ai pre{background:#f4f4f4!important;border:1px solid #ccc;white-space:pre-wrap}
+  .ai pre code{color:#000!important}
+}

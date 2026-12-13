@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Curiox Ai™</title>
+<meta name="theme-color" content="#F5F4EE" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon-192.png" type="image/png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hljs-theme.css">
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="builder.css" />
+<link rel="stylesheet" href="features.css" />
+<link rel="stylesheet" href="hub.css" />
+</head>
+<body data-theme="light" class="noanim">
+<div id="app">
+
+  <!-- Sidebar -->
+  <aside id="sidebar">
+    <div class="side-head">
+      <div class="brandwrap"><img class="brand-logo" src="logo.webp" alt="Curiox &amp; Co logo" width="38" height="38" /><div class="brand">Curiox<em> Ai™</em></div></div>
+      <button class="icon-btn" id="btn-close-side" title="Close menu" aria-label="Close menu">✕</button>
+    </div>
+    <button class="primary-ghost" id="btn-new">+ New chat <kbd>Ctrl K</kbd></button>
+    <input id="search" type="search" placeholder="Search chats…" aria-label="Search chats" />
+    <div id="thread-list" class="thread-list"></div>
+    <nav id="side-nav" aria-label="Curiox &amp; Co">
+      <button data-hub="about"><span>🏛</span> About &amp; pages</button>
+      <button data-hub="support"><span>🛟</span> Support</button>
+      <button data-hub="inquiry"><span>✉️</span> Send inquiry</button>
+      <button data-hub="join"><span>🤝</span> Join us</button>
+      <a href="https://www.linkedin.com/in/vishal-sharma-0b2820430" target="_blank" rel="noopener noreferrer"><span>in</span> LinkedIn</a>
+      <a href="mailto:vishalofficial1070@gmail.com"><span>@</span> vishalofficial1070@gmail.com</a>
+    </nav>
+    <div class="side-foot">
+      <button class="link-btn" id="btn-export-all">Export all</button>
+      <button class="link-btn" id="btn-import">Import</button>
+      <button class="link-btn danger" id="btn-clear">Clear all</button>
+      <input type="file" id="import-file" accept=".json" hidden />
+    </div>
+  </aside>
+  <div id="scrim"></div>
+  <script>if (innerWidth <= 760) document.getElementById("sidebar").classList.add("collapsed");</script>
+
+  <!-- Main -->
+  <main id="main">
+    <header id="topbar">
+      <button class="icon-btn" id="btn-menu" title="Menu" aria-label="Open menu">☰</button>
+      <div class="title-wrap">
+        <span id="chat-title">New chat</span>
+      </div>
+      <select id="mode-select" title="What do you need help with?" aria-label="Assistant mode"></select>
+      <button class="icon-btn" id="btn-support" title="Support" aria-label="Support">🛟</button>
+      <button class="icon-btn" id="btn-export-chat" title="Save this chat" aria-label="Save this chat">⭳</button>
+      <button class="icon-btn" id="btn-theme" title="Light / dark" aria-label="Switch light or dark">◐</button>
+      <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">⚙</button>
+    </header>
+
+    <section id="messages" aria-live="polite"></section>
+
+    <footer id="composer">
+      <button id="to-bottom" title="Jump to latest" aria-label="Jump to latest">↓</button>
+      <div id="attach-menu" role="menu" hidden>
+        <button role="menuitem" data-att="camera"><span>📷</span><b>Take a photo</b><small>Use your camera</small></button>
+        <button role="menuitem" data-att="photo"><span>🖼</span><b>Photo or image</b><small>From your gallery</small></button>
+        <button role="menuitem" data-att="file"><span>📄</span><b>File</b><small>Text, code, CSV, JSON…</small></button>
+      </div>
+      <input type="file" id="photo-input" accept="image/*" multiple hidden />
+      <input type="file" id="cam-input" accept="image/*" capture="environment" hidden />
+      <div id="attachments" class="attachments"></div>
+      <div class="composer-box" id="composer-box">
+        <button class="icon-btn" id="btn-attach" title="Add photo, camera or file" aria-label="Add photo, camera or file" aria-haspopup="menu" aria-expanded="false">＋</button>
+        <input type="file" id="file-input" multiple accept="image/*,.txt,.md,.csv,.json,.js,.ts,.py,.html,.css,.java,.c,.cpp,.go,.rs,.sql,.xml,.yaml,.yml,.log" hidden />
+        <textarea id="input" rows="1" placeholder="Message Curiox Ai™…" aria-label="Message"></textarea>
+        <button class="icon-btn" id="btn-mic" title="Speak" aria-label="Voice input">🎤</button>
+        <button id="btn-send" class="send" title="Send" aria-label="Send">➤</button>
+        <button id="btn-stop" class="send stop" title="Stop" aria-label="Stop" hidden>■</button>
+      </div>
+      <div class="hint">Enter to send · Shift+Enter for a new line · type / for commands</div>
+      <div id="copyright" class="copyright">© 2026 Curiox Ai™. All rights reserved.</div>
+    </footer>
+  </main>
+</div>
+
+<!-- Settings dialog -->
+<dialog id="settings">
+  <form method="dialog" id="settings-form">
+    <h2>Settings</h2>
+
+    <div class="presets-label">Quick setup — pick one</div>
+    <div class="presets">
+      <button type="button" data-preset="free">Free, no key</button>
+      <button type="button" data-preset="online" hidden>Online (this site)</button>
+      <button type="button" data-preset="browser">Free, on this device</button>
+      <button type="button" data-preset="groq">Groq (free, fast)</button>
+      <button type="button" data-preset="openrouter">OpenRouter (free models)</button>
+      <button type="button" data-preset="ollama">Ollama (local)</button>
+      <button type="button" data-preset="anthropic">Claude (API key)</button>
+    </div>
+    <small id="preset-help" style="margin:-6px 0 14px"></small>
+
+    <label>Connection
+      <select id="s-provider">
+        <option value="free">Free online AI — no key, no signup (with free web search)</option>
+        <option value="browser">100% free — runs in your browser (no key, no server)</option>
+        <option value="anthropic">Anthropic — API key in this browser</option>
+        <option value="server">Online — this site's AI server (no key needed)</option>
+        <option value="openai">OpenAI-compatible (Groq, OpenRouter, Ollama, …)</option>
+      </select>
+    </label>
+
+    <label id="row-key">API key
+      <input type="password" id="s-key" placeholder="sk-…" autocomplete="off" />
+      <small>Saved only in this browser's local storage.</small>
+    </label>
+
+    <label id="row-base">Base URL
+      <input type="text" id="s-base" placeholder="https://api.groq.com/openai/v1" />
+      <small>Local Ollama: http://localhost:11434/v1 (no key needed)</small>
+    </label>
+
+    <label>Model
+      <input type="text" id="s-model" placeholder="claude-sonnet-5-5" />
+    </label>
+
+    <label>Appearance
+      <select id="s-theme"><option value="auto">Match my device</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    </label>
+
+    <label class="check"><input type="checkbox" id="s-speak" /> Read replies aloud automatically</label>
+    <label class="check"><input type="checkbox" id="s-wiki" /> Search the web for fresh facts (free, no key)</label>
+    <small id="row-browser-note" style="display:none;margin:4px 0 14px;color:var(--text-dim)">Downloads a small model once (about 0.7–1.5 GB), then works offline. Needs a WebGPU browser (recent Chrome or Edge on a laptop or desktop). Text only; image attachments are ignored in this mode.</small>
+
+    <details class="adv"><summary>Advanced</summary>
+    <div class="row2">
+      <label>Temperature <span id="s-temp-val"></span>
+        <input type="range" id="s-temp" min="0" max="1" step="0.05" />
+      </label>
+      <label>Max tokens
+        <input type="number" id="s-max" min="64" max="32000" step="64" />
+      </label>
+    </div>
+
+
+    <label>Remember the last N messages <small style="display:inline">(lower is faster and helps small models)</small>
+      <input type="number" id="s-context" min="2" max="200" step="2" />
+    </label>
+
+    <label>Your custom instructions (added to every chat)
+      <textarea id="s-custom" rows="3" placeholder="e.g. I'm a student. Keep answers short and use simple words."></textarea>
+    </label>
+    </details>
+
+    <div class="dialog-actions">
+      <button value="cancel" class="ghost">Cancel</button>
+      <button value="save" id="s-save" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="assistants">
+  <form method="dialog" id="as-form">
+    <h2>My assistants</h2>
+    <p class="as-help">Save your own assistant with its own instructions. It shows up in the mode menu with a ⭐.</p>
+    <div id="as-list" class="as-list"></div>
+    <label>Name <input type="text" id="as-name" maxlength="40" placeholder="e.g. Study buddy" /></label>
+    <label>Instructions
+      <textarea id="as-prompt" rows="6" placeholder="e.g. You help me study. Explain simply, give one example, then ask me one question to check I understood."></textarea>
+    </label>
+    <div class="dialog-actions">
+      <button value="close" class="ghost">Close</button>
+      <button type="button" id="as-new" class="ghost">New</button>
+      <button type="button" id="as-delete" class="ghost">Delete</button>
+      <button type="button" id="as-save" class="primary">Save &amp; use</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="export-menu" hidden>
+  <button data-x="md">Markdown (.md)</button>
+  <button data-x="html">Web page (.html)</button>
+  <button data-x="print">Print / save as PDF</button>
+</div>
+
+<dialog id="camera">
+  <div class="pv-head"><b>Take a photo</b><button class="icon-btn" id="cam-close" title="Close" aria-label="Close camera">✕</button></div>
+  <div class="cam-body"><video id="cam-video" autoplay playsinline muted></video></div>
+  <div class="cam-actions"><button class="ghost" id="cam-flip">Flip camera</button><button class="primary" id="cam-shot">Capture</button></div>
+</dialog>
+
+<dialog id="hub">
+  <div class="hub-head">
+    <img src="logo.webp" alt="" width="46" height="46" />
+    <div><b>Curiox Ai™</b><small>by Curiox &amp; Co · est. 2026</small></div>
+    <button class="icon-btn" id="hub-close" title="Close" aria-label="Close">✕</button>
+  </div>
+  <div class="hub-tabs" id="hub-tabs" role="tablist"></div>
+  <div class="hub-body" id="hub-body"></div>
+  <div class="hub-foot">© 2026 Curiox Ai™. All rights reserved.</div>
+</dialog>
+
+<dialog id="preview">
+  <div class="pv-head"><b>Preview</b><button class="icon-btn" id="pv-close" title="Close">✕</button></div>
+  <iframe id="pv-frame" sandbox="allow-scripts" title="HTML preview"></iframe>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script src="marked.min.js"></script>
+<script src="purify.min.js"></script>
+<script src="highlight.min.js"></script>
+<script src="builder-core.js"></script>
+<script src="builder.js"></script>
+<script src="builder-templates.js"></script>
+<script src="features.js"></script>
+<script src="app.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>
